@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlanTita | Premium B2B Decor & Plant Subscriptions</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Google AdSense Placeholder Script (Replace with your actual script client ID) -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+    <style>
+        /* --- Color Variables & Theming (Dark Mode Default) --- */
+        :root {
+            /* Dark Theme Colors */
+            --color-navy: #0A1930;
+            --color-white: #FFFFFF;
+            --color-neon-green: #39FF14;
+            --color-slate: #475569;
+            --color-light-gray: #F3FFEE; /* Used for light mode backgrounds */
+            
+            /* Dynamic Theme Variables */
+            --bg-primary: var(--color-navy);
+            --bg-secondary: #162C4E; /* Slightly lighter navy for cards/sections */
+            --text-primary: var(--color-white);
+            --text-secondary: var(--color-slate);
+            --accent: var(--color-neon-green);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --box-shadow-color: rgba(57, 255, 20, 0.2);
+        }
+
+        /* Light Mode Overrides */
+        body.light-mode {
+            --bg-primary: var(--color-light-gray);
+            --bg-secondary: var(--color-white);
+            --text-primary: var(--color-navy);
+            --text-secondary: var(--color-slate);
+            --border-color: rgba(10, 25, 48, 0.1);
+            --box-shadow-color: rgba(57, 255, 20, 0.4);
+        }
+
+        /* --- Base & Typography --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* --- Header & Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* Neon Green accent on Logo */
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* CTA Button */
+        .cta-button {
+            background-color: var(--accent);
+            color: var(--color-navy);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s, transform 0.1s;
+            box-shadow: 0 0 15px var(--box-shadow-color);
+        }
+
+        .cta-button:hover {
+            background-color: #5eff43; /* Slightly brighter green */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px var(--box-shadow-color);
+        }
+
+        /* Mobile Menu Toggle */
+        .nav-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none; /* Hidden on desktop */
+        }
+        
+        .theme-toggle-btn {
+            background: none;
+            border: 2px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 1.25rem;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+        
+        .theme-toggle-btn:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            padding: 10rem 0 6rem;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        #hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        #hero p {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        /* --- General Section Styling --- */
+        section {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+        
+        /* --- Features Section --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--bg-secondary);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+        }
+
+        /* --- Process Section --- */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 1.5rem;
+            left: 5%;
+            right: 5%;
+            height: 2px;
+            background-color: var(--text-secondary);
+            opacity: 0.3;
+            z-index: 0;
+            display: none; /* Hide line on mobile */
+        }
+        
+        .process-step {
+            flex: 1;
+            text-align: center;
+            padding: 1.5rem;
+            position: relative;
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            z-index: 1;
+        }
+
+        .process-step .step-number {
+            display: inline-block;
+            width: 3rem;
+            height: 3rem;
+            line-height: 3rem;
+            border-radius: 50%;
+            background-color: var(--accent);
+            color: var(--color-navy);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            border: 4px solid var(--bg-primary); /* Overlap border for the line */
+        }
+
+        .process-step h4 {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .process-step p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* --- Placeholder Sections --- */
+        #pricing, #contact, #ads-placeholder {
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column; /* Ensure vertical stacking for content */
+        }
+        
+        /* --- Footer --- */
+        footer {
+            background-color: var(--bg-secondary);
+            padding: 3rem 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* --- Scroll Animation Styles (IntersectionObserver) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Media Queries for Mobile Responsiveness (<= 768px) --- */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 0 1rem;
+            }
+
+            /* Show mobile menu button */
+            .nav-toggle-btn {
+                display: block;
+                margin-left: auto;
+            }
+
+            .nav-links {
+                /* Initially hide the navigation list */
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 66px; /* Below the header */
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-primary);
+                border-top: 1px solid var(--border-color);
+                padding: 1rem 0;
+                z-index: 999;
+                text-align: center;
+            }
+            
+            /* Add some spacing for mobile links */
+            .nav-links li {
+                padding: 0.5rem 0;
+                width: 100%;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+            
+            /* Theme toggle moved to header, so just align it */
+            .theme-toggle-btn {
+                order: 3; /* Move to the right of the logo */
+                margin-right: 1rem;
+                margin-left: 0;
+            }
+
+            /* Adjust CTA placement for mobile header */
+            .nav-links .cta-li {
+                display: block; /* Make CTA link visible in mobile menu */
+                margin-top: 1rem;
+            }
+            
+            /* Remove desktop CTA from header on mobile */
+            .header-content .cta-button {
+                display: none;
+            }
+            
+            /* Hero adjustments */
+            #hero {
+                padding: 8rem 0 4rem;
+                text-align: left;
+            }
+
+            #hero h1, #hero p {
+                text-align: center;
+            }
+            
+            /* Features adjustments (grid will stack automatically due to minmax) */
+            .feature-card {
+                padding: 2rem;
+                text-align: left;
+            }
+            
+            /* Process adjustments */
+            .process-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .process-step {
+                flex: none;
+                width: 90%;
+                margin-bottom: 2rem;
+            }
+            
+            .process-steps::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 2px;
+                height: 100%;
+                background-color: var(--text-secondary);
+                opacity: 0.3;
+                z-index: 0;
+                display: block; /* Show vertical line on mobile */
+            }
+
+            /* Adjust step number for mobile vertical line */
+            .process-step .step-number {
+                border-width: 4px;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    
+    <!-- Fixed Header -->
+    <header>
+        <div class="container header-content">
+            <a href="#hero" class="logo">Plan<span>Tita</span></a>
+            
+            <!-- Navigation Links -->
+            <nav>
+                <ul class="nav-links" id="navMenu">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li class="cta-li"><a href="#calendly" class="cta-button">Book a Strategy Call</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Theme Toggle Button -->
+            <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+                <i class="fas fa-sun" id="themeIcon"></i>
+            </button>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button id="navToggle" class="nav-toggle-btn" aria-label="Toggle Navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="hero-content reveal">
+                <h1>Elevate Your Space. Effortlessly.</h1>
+                <p>PlanTita manages premium seasonal and year-round installations, ensuring your office always makes the right impression.</p>
+                <a href="#calendly" class="cta-button">Book a 15-Min Strategy Call</a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>The PlanTita Difference</h2>
+                    <p>High-end decor and plant subscriptions designed for the modern B2B environment.</p>
+                </div>
+                
+                <div class="features-grid">
+                    <!-- Feature 1: Bespoke Design -->
+                    <div class="feature-card reveal">
+                        <i class="fas fa-seedling"></i>
+                        <h3>Bespoke Design</h3>
+                        <p>Customized, architect-approved decor plans that integrate seamlessly with your brand identity and aesthetic goals.</p>
+                    </div>
+
+                    <!-- Feature 2: Full-Service Installation & Swap -->
+                    <div class="feature-card reveal">
+                        <i class="fas fa-screwdriver-wrench"></i>
+                        <h3>Full-Service Installation & Swap</h3>
+                        <p>Our team handles delivery, professional setup, and timely seasonal rotation, guaranteeing zero impact on your daily operations.</p>
+                    </div>
+
+                    <!-- Feature 3: Proactive Maintenance -->
+                    <div class="feature-card reveal">
+                        <i class="fas fa-heart-circle-check"></i>
+                        <h3>Proactive Maintenance</h3>
+                        <p>Weekly care checks and guaranteed plant/decor health. We replace anything that falls below our premium standard, no questions asked.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="process">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Our Simple 3-Step Transformation</h2>
+                    <p>From concept to continuous care, we make luxury decor effortless.</p>
+                </div>
+
+                <div class="process-steps">
+                    <!-- Step 1 -->
+                    <div class="process-step reveal">
+                        <span class="step-number">1</span>
+                        <h4>Consult & Plan</h4>
+                        <p>We define your space requirements, discuss preferences, and provide a tailored, transparent proposal.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="process-step reveal">
+                        <span class="step-number">2</span>
+                        <h4>Install & Launch</h4>
+                        <p>Schedule the professional, white-glove installation with our dedicated team. Zero disruption, maximum impact.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="process-step reveal">
+                        <span class="step-number">3</span>
+                        <h4>Maintain & Refresh</h4>
+                        <p>Enjoy guaranteed upkeep, seasonal updates, and flawless presentation year-round under your subscription.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section (Placeholder) -->
+        <section id="pricing">
+            <div class="container reveal">
+                <h2>Pricing</h2>
+                <p style="font-size: 1.25rem; color: var(--accent);">Ready for a custom quote? Book a call to discuss our premium subscription tiers.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section (Placeholder) -->
+        <section id="contact" style="background-color: var(--bg-secondary);">
+            <div class="container reveal">
+                <h2>Contact</h2>
+                <p style="font-size: 1.25rem; color: var(--text-primary);">Let's discuss how PlanTita can transform your environment. Reach out to our B2B strategy team.</p>
+                <a href="#calendly" class="cta-button" style="margin-top: 1.5rem;">Schedule Consultation</a>
+            </div>
+        </section>
+
+        <!-- Advertisement Placeholder Section -->
+        <section id="ads-placeholder" style="padding: 3rem 0; background-color: var(--bg-primary);">
+            <div class="container">
+                <p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 1rem;">[Advertisement Placeholder: Typically excluded for high-ticket B2B SaaS sites. Remove for production.]</p>
+                <!-- Placeholder for Google Display Ad Unit -->
+                <ins class="adsbygoogle"
+                     style="display:block; max-width: 728px; width: 100%; height: 90px; margin: 0 auto; background: var(--bg-secondary); padding: 20px; border-radius: 8px; border: 1px solid var(--accent); color: var(--text-primary); text-align: center; line-height: 50px; font-size: 1rem;"
+                     data-ad-client="ca-pub-XXXXXXXXXXXXX"
+                     data-ad-slot="YYYYYYYYYY"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true">
+                    Ad Unit Placeholder
+                </ins>
+                <script>
+                    // Pushes ad unit to be loaded by AdSense script
+                    (window.adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PlanTita. Premium Decor Subscriptions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Functionality -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const body = document.body;
+            const navToggle = document.getElementById('navToggle');
+            const navMenu = document.getElementById('navMenu');
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            
+            // --- 1. Theme Switcher (Dark Mode by Default) ---
+
+            const DARK_MODE_CLASS = 'dark-mode';
+            const LIGHT_MODE_CLASS = 'light-mode';
+            const STORAGE_KEY = 'plantitaTheme';
+
+            /**
+             * Initializes the theme based on localStorage, defaulting to dark mode.
+             */
+            function initTheme() {
+                const storedTheme = localStorage.getItem(STORAGE_KEY);
+                
+                if (storedTheme === 'light') {
+                    body.classList.add(LIGHT_MODE_CLASS);
+                    body.classList.remove(DARK_MODE_CLASS);
+                    themeIcon.className = 'fas fa-moon';
+                } else {
+                    // Default to dark mode
+                    body.classList.add(DARK_MODE_CLASS);
+                    body.classList.remove(LIGHT_MODE_CLASS);
+                    themeIcon.className = 'fas fa-sun';
+                }
+                
+                // Simulate Calendly theme sync on load
+                syncCalendlyTheme(storedTheme || 'dark');
+            }
+
+            /**
+             * Toggles the theme between dark and light mode.
+             */
+            function toggleTheme() {
+                const isLight = body.classList.toggle(LIGHT_MODE_CLASS);
+                body.classList.toggle(DARK_MODE_CLASS, !isLight);
+
+                const currentTheme = isLight ? 'light' : 'dark';
+                localStorage.setItem(STORAGE_KEY, currentTheme);
+
+                // Update icon
+                themeIcon.className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+
+                // Sync the mock Calendly theme
+                syncCalendlyTheme(currentTheme);
+            }
+
+            themeToggle.addEventListener('click', toggleTheme);
+            initTheme();
+
+
+            // --- 2. Mobile Nav Toggle ---
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('open');
+                const isMenuOpen = navMenu.classList.contains('open');
+                navToggle.querySelector('i').className = isMenuOpen ? 'fas fa-times' : 'fas fa-bars';
+            });
+            
+            // Close menu when a link is clicked
+            navMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navMenu.classList.contains('open')) {
+                        navMenu.classList.remove('open');
+                        navToggle.querySelector('i').className = 'fas fa-bars';
+                    }
+                });
+            });
+
+
+            // --- 3. Scroll Animations (IntersectionObserver) ---
+
+            /**
+             * Sets up Intersection Observers for elements with the 'reveal' class.
+             */
+            function setupScrollAnimations() {
+                const observerOptions = {
+                    root: null, // viewport
+                    rootMargin: '0px',
+                    threshold: 0.2 // Trigger when 20% of the element is visible
+                };
+
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            // Stop observing once it's visible
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, observerOptions);
+
+                document.querySelectorAll('.reveal').forEach(el => {
+                    observer.observe(el);
+                });
+            }
+
+            setupScrollAnimations();
+            
+            
+            // --- 4. Calendly Theme Sync Simulation ---
+            
+            /**
+             * Simulates preparing the page for a Calendly embed by setting a 
+             * theme variable that would be used in the embed configuration.
+             * @param {string} theme - 'dark' or 'light'
+             */
+            function syncCalendlyTheme(theme) {
+                // In a real application, you would pass this theme variable 
+                // to the Calendly widget configuration object.
+                const calendlyThemePreference = (theme === 'dark') ? 'dark' : 'light';
+                console.log(`[PlanTita] Calendly Theme Synced: ${calendlyThemePreference}`);
+                // Example of where you might apply a dark background class to a specific modal:
+                // if (calendlyThemePreference === 'dark') { 
+                //     document.getElementById('calendly-modal').classList.add('dark-bg');
+                // }
+            }
+
+        });
+    </script>
+</body>
+</html>
